@@ -5,7 +5,7 @@ build_content <- function(config, package, blog, wiki){
   pkg <- data.frame(type = "package",
                     id = sapply(package, "[[", "id"),
                     title = sapply(package, "[[", "Package"),
-                    date = sapply(package, "[[", "_created"))
+                    date = sapply(package, "[[", "Date/Publication"))
   
   # Projects
   prj <- data.frame(type = "project",
