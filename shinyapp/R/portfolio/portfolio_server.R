@@ -100,20 +100,25 @@ portfolio_server <- function(id, config, parent_session) {
       # drop tab (no matter if it already exits)
       nav_remove(id = "navbar", target = "project-viewer", session = parent_session)
       
-      # prepare ui
-      nav <- nav_panel(class = "p-5",
-                       value = "project-viewer",
-                       title = "Project details", 
-                       
-                       do.call(paste0("project_modal_", input$open_project), list()))
-      
-      # insert tab
-      nav_insert(id = "navbar", 
-                 nav = nav, 
-                 target = "project", 
-                 position = "after", 
-                 select = TRUE, 
-                 session = parent_session)
+      tryCatch({
+        
+        # prepare ui
+        nav <- nav_panel(class = "p-5",
+                         value = "project-viewer",
+                         title = "Project details", 
+                         
+                         do.call(paste0("project_modal_", input$open_project), list()))
+        
+        # insert tab
+        nav_insert(id = "navbar", 
+                   nav = nav, 
+                   target = "project", 
+                   position = "after", 
+                   select = TRUE, 
+                   session = parent_session)}, 
+        
+        error = \(e) showNotification("Error while retrieving project details.", 
+                                      type = "warning"))
       
     })
     
